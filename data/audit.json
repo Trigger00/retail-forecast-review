@@ -1,0 +1,22 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "archive_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "input_rows": 1067371,
+  "overlap_rows": 22523,
+  "after_stitch": 1044848,
+  "eligible_rows": 904109,
+  "weekly_total_skus": 4826,
+  "freeze": "2011-06-20",
+  "weeks": 104,
+  "skus": 300,
+  "min_pre_freeze_active_weeks": 74,
+  "panel_rows": 31200,
+  "missing_weeks": [
+    "2009-12-28",
+    "2010-12-27"
+  ],
+  "unknown_cells": 600,
+  "zero_sales_cells": 898,
+  "units": 2993530,
+  "panel_sha256": "94d3b88eb095b9ffc25a31fe7a362eacb2d834b28d88df28fb77cc717c892213"
+}
