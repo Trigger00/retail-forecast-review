@@ -1,0 +1,18 @@
+{
+  "scenario": "Simulated delay in one product's final observed week",
+  "input_week": "2011-11-28",
+  "sku": "22197",
+  "units_withheld": 1581,
+  "target_week": "2011-12-05",
+  "products": 300,
+  "changed_predictions": {
+    "mean4": 1,
+    "year_ago": 0,
+    "elastic": 267,
+    "xgb": 0
+  },
+  "elastic_delta_at_corrected_sku": 211.4862,
+  "elastic_changes_at_least_one_unit": 1,
+  "superseded_retry_inserted": false,
+  "corrected_version_still_active": true
+}
