@@ -1,0 +1,7 @@
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+xgboost-cpu==3.0.4 ; sys_platform == "linux" and platform_machine == "x86_64"
+xgboost==3.0.4 ; sys_platform != "linux" or platform_machine != "x86_64"
+python-calamine==0.11.0
+scipy==1.17.0
