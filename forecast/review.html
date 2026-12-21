@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retail Forecast Review | Luis Bernabel Lozano</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f5f0;
+      color: #152e35;
+      font:
+        15px/1.5 system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    }
+    main {
+      max-width: 1110px;
+      margin: auto;
+      padding: 26px 32px;
+    }
+    header,
+    .top,
+    .pair,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #bdc9c6;
+      padding-bottom: 16px;
+    }
+    .cap,
+    th,
+    header,
+    .note {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.55px;
+      font-weight: 700;
+      color: #50666a;
+    }
+    .cap {
+      color: #046a5d;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font:
+        normal clamp(34px, 4.6vw, 58px)/1.03 Georgia,
+        serif;
+      letter-spacing: -1.9px;
+      margin: 19px 0 10px;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+    p {
+      color: #495f63;
+    }
+    .subtitle {
+      font-size: 16px;
+      max-width: 810px;
+    }
+    .controls {
+      display: flex;
+      gap: 22px;
+      align-items: end;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    label {
+      font-weight: 650;
+      font-size: 13px;
+      flex: 1;
+      min-width: 166px;
+    }
+    select,
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #9cb0b0;
+      background: #fff;
+      color: inherit;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font: inherit;
+      min-height: 39px;
+    }
+    input {
+      display: block;
+      width: 100%;
+      accent-color: #08766a;
+      margin: 15px 0 10px;
+      cursor: pointer;
+    }
+    output {
+      float: right;
+      color: #00655c;
+    }
+    button {
+      width: auto;
+      cursor: pointer;
+      background: transparent;
+    }
+    button:hover {
+      background: white;
+    }
+    select:focus-visible,
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #de9828;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: #103d42;
+      color: #fff;
+      border-radius: 10px;
+      padding: 18px 0;
+    }
+    .stats > div {
+      padding: 0 22px;
+    }
+    .stats > div + div {
+      border-left: 1px solid #467075;
+    }
+    .stats .note {
+      color: #b3dddd;
+    }
+    .value {
+      font-size: 36px;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: -1.2px;
+    }
+    small {
+      font-size: 12px;
+      color: #cae5e1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr);
+      gap: 16px;
+      margin: 16px 0;
+    }
+    section,
+    aside {
+      background: #fff;
+      border: 1px solid #d9dfdb;
+      padding: 20px 22px;
+      border-radius: 10px;
+    }
+    aside {
+      background: #e4efe8;
+    }
+    aside.loss {
+      background: #fff1df;
+      border-color: #f1d7b2;
+    }
+    aside h2 {
+      font:
+        normal 27px/1.17 Georgia,
+        serif;
+      margin: 10px 0 12px;
+    }
+    aside p {
+      font-size: 14px;
+      line-height: 1.56;
+      margin-bottom: 10px;
+      color: #32494a;
+    }
+    aside .tiny,
+    .tiny {
+      font-size: 12.5px;
+      color: #51676d;
+    }
+    .legend {
+      font-size: 12px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 6px 0;
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      width: 21px;
+      height: 3px;
+      vertical-align: middle;
+      margin-right: 7px;
+      background: #00816f;
+    }
+    .legend span:first-child:before {
+      height: 0;
+      border-top: 2px dashed #6368a0;
+      background: none;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      overflow: visible;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 10px 13px;
+      border-bottom: 1px solid #e2e7e4;
+      font-size: 13px;
+    }
+    th {
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+    }
+    tr.active {
+      background: #e7f4f0;
+      color: #00594e;
+      font-weight: bold;
+    }
+    .details {
+      overflow: auto;
+      margin: 10px 0 5px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 650;
+      margin-top: 12px;
+    }
+    details p {
+      font-size: 14px;
+      margin: 8px 0;
+    }
+    a {
+      color: #065c57;
+    }
+    footer {
+      padding: 18px 0;
+      color: #51666b;
+      font-size: 12px;
+    }
+    @media (max-width: 740px) {
+      main {
+        padding: 16px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .stats > div + div {
+        border: 0;
+        border-top: 1px solid #467075;
+        padding-top: 10px;
+      }
+      .value {
+        font-size: 28px;
+      }
+      section,
+      aside {
+        padding: 14px;
+      }
+      header {
+        font-size: 10px;
+      }
+      .controls {
+        gap: 10px;
+      }
+      h1 {
+        letter-spacing: -1px;
+      }
+      .tiny {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span class="cap">Retail Forecast Review</span
+      ><span>UK online retail &nbsp; / &nbsp; Sep – Dec 2011</span><span>Luis Bernabel Lozano</span>
+    </header>
+    <h1>Which forecast should a planner trust?</h1>
+    <p class="subtitle">
+      Compare weekly sales predictions for 300 products. Change the penalty for forecasting too few
+      units to see when a more accurate model becomes a worse planning choice.
+    </p>
+    <div class="controls">
+      <label
+        >Forecast model<select id="model">
+          <option value="5">Bagged Elastic Net</option>
+          <option value="6">XGBoost</option>
+          <option value="4">Same week last year</option>
+        </select></label
+      >
+      <label
+        >Product code<select id="sku">
+          <option value="all">All 300 products</option>
+        </select></label
+      >
+      <label
+        >Underforecast penalty <output id="ratio">2.0×</output
+        ><input id="weight" type="range" min="0.5" max="5" value="2" step="0.1"
+      /></label>
+      <button id="reset">Reset</button>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div>
+        <div class="note">Forecast error (WAPE)</div>
+        <div class="value" id="err"></div>
+        <small id="ref"></small>
+      </div>
+      <div>
+        <div class="note">Forecast bias</div>
+        <div class="value" id="bias"></div>
+        <small>Negative means too few units</small>
+      </div>
+      <div>
+        <div class="note">Change in weighted loss</div>
+        <div class="value" id="delta"></div>
+        <small>Lower is better, relative to the 4-week mean</small>
+      </div>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="top">
+          <h2>Weekly absolute error</h2>
+          <div class="tiny">Units, summed across products</div>
+        </div>
+        <div class="legend"><span>4-week mean</span><span id="choice"></span></div>
+        <svg
+          id="graph"
+          role="img"
+          aria-label="Weekly absolute forecast errors for the baseline and selected model"
+          viewBox="0 0 595 214"
+        ></svg>
+        <div class="tiny" id="wins"></div>
+      </section>
+      <aside id="verdict">
+        <div class="cap">Scenario comparison</div>
+        <h2 id="headline"></h2>
+        <p id="reason"></p>
+        <p id="break"></p>
+        <p class="tiny">
+          One excess unit costs one point. The slider sets the penalty per missing unit. The data
+          contain no inventory or shortage costs.
+        </p>
+      </aside>
+    </div>
+    <section>
+      <div class="top">
+        <h2>Model comparison</h2>
+        <span class="tiny" id="n"></span>
+      </div>
+      <div class="details">
+        <table>
+          <thead>
+            <tr>
+              <th>Forecast</th>
+              <th>WAPE</th>
+              <th>MAE</th>
+              <th>Bias</th>
+              <th>Units under</th>
+              <th>Units over</th>
+              <th>Loss points</th>
+            </tr>
+          </thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </div>
+      <details>
+        <summary>How the decision was made</summary>
+        <p>
+          The four-week mean and bagged Elastic Net won their respective categories on 12 validation
+          weeks. The following 12 weeks were reserved for evaluation. Every forecast used earlier
+          weeks only. XGBoost is shown as an exploratory comparison. Picking it after seeing this
+          period would require a new evaluation window.
+        </p>
+        <p>
+          The original rule required a positive lower bound on paired error improvement and no
+          increase in loss at a 2:1 penalty. The validation winner failed the second check. This
+          interactive view explores alternative costs and product slices without changing that
+          decision.
+        </p>
+        <p>
+          WAPE is total absolute error divided by total observed units. MAE is average absolute
+          error per product-week. Bias is total signed error divided by total observed units. Error
+          is forecast minus observed sales. A dash indicates an undefined ratio. Weekly error adds
+          the absolute error for each product, so high and low estimates cannot cancel out.
+        </p>
+      </details>
+    </section>
+    <footer>
+      <span
+        >Source ·
+        <a href="https://doi.org/10.24432/C5CG6D">D. Chen, UCI Online Retail II (2012)</a> · UK
+        weekly aggregates ·
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span
+      ><span>Historical evaluation · AI-assisted portfolio project</span>
+    </footer>
+  </main>
+  <script>
+    const rows = __ROWS__;
+    const $ = (id) => document.getElementById(id);
+    const put = (id, x) => {
+      $(id).textContent = x;
+    };
+    const names = ["4-week mean", "Same week last year", "Bagged Elastic Net", "XGBoost"];
+    const fmt = (n) => Math.round(n).toLocaleString("en-US");
+    const pct = (n) => (Number.isFinite(n) ? n.toFixed(2) + "%" : "—");
+    const signed = (n) => (n > 0 ? "+" : "") + pct(n);
+    for (const sku of [...new Set(rows.map((r) => r[1]))].sort())
+      $("sku").add(new Option(sku, sku));
+    function plot(dates, baseline, test) {
+      const max = Math.max(1, ...baseline, ...test);
+      const t = Math.pow(10, Math.floor(Math.log10(max / 4)));
+      const step = Math.ceil(max / (4 * t)) * t;
+      const x = (i) => 58 + i * (515 / 11),
+        y = (v) => 179 - (v * 162) / (4 * step);
+      let graph = "";
+      for (let i = 0; i <= 4; i++)
+        graph +=
+          '<path d="M58 ' +
+          y(i * step) +
+          'H575" stroke="#dce4e2"/><text x="48" y="' +
+          (y(i * step) + 4) +
+          '" font-size="11" fill="#485c65" text-anchor="end">' +
+          fmt(i * step) +
+          "</text>";
+      dates.forEach((d, i) => {
+        if (i % 2 === 0 || i === 11)
+          graph +=
+            '<text x="' +
+            x(i) +
+            '" y="202" font-size="11" fill="#405862" text-anchor="middle">' +
+            Number(d.slice(8)) +
+            " " +
+            ["Sep", "Oct", "Nov"][Number(d.slice(5, 7)) - 9] +
+            "</text>";
+      });
+      [baseline, test].forEach((series, k) => {
+        let ink = k ? "#00816f" : "#6368a0";
+        graph +=
+          '<polyline fill="none" stroke="' +
+          ink +
+          '" stroke-width="2.6" stroke-dasharray="' +
+          (k ? "none" : "6 4") +
+          '" points="' +
+          series.map((n, i) => x(i) + "," + y(n)).join(" ") +
+          '"/>';
+        series.forEach(
+          (v, i) =>
+            (graph +=
+              '<circle cx="' +
+              x(i) +
+              '" cy="' +
+              y(v) +
+              '" r="3.7" fill="' +
+              ink +
+              '" stroke="white"><title>' +
+              dates[i] +
+              " · " +
+              fmt(v) +
+              " units</title></circle>"),
+        );
+      });
+      $("graph").innerHTML = graph;
+    }
+    function update() {
+      const a = rows.filter((r) => $("sku").value === "all" || r[1] === $("sku").value);
+      const penalty = Number($("weight").value),
+        idx = Number($("model").value) - 3;
+      const dates = [...new Set(a.map((r) => r[0]))].sort();
+      const total = a.reduce((s, r) => s + r[2], 0);
+      const scores = names.map((name, j) => {
+        let under = 0,
+          over = 0,
+          weekly = dates.map(() => 0);
+        a.forEach((r) => {
+          const diff = r[j + 3] - r[2];
+          under += Math.max(-diff, 0);
+          over += Math.max(diff, 0);
+          weekly[dates.indexOf(r[0])] += Math.abs(diff);
+        });
+        return {
+          name,
+          under,
+          over,
+          weekly,
+          wape: total ? (100 * (under + over)) / total : NaN,
+          mae: (under + over) / a.length,
+          bias: total ? (100 * (over - under)) / total : NaN,
+          loss: under * penalty + over,
+        };
+      });
+      const b = scores[0],
+        m = scores[idx],
+        win = m.loss < b.loss;
+      put("ratio", penalty.toFixed(1) + "×");
+      put("err", pct(m.wape));
+      put("bias", signed(m.bias));
+      put("ref", "4-week mean · " + pct(b.wape));
+      put("delta", b.loss ? signed(100 * (m.loss / b.loss - 1)) : "—");
+      put("choice", m.name);
+      put(
+        "headline",
+        m.loss === b.loss
+          ? "Both forecasts tie"
+          : win
+            ? m.name + " has lower loss"
+            : "The 4-week mean has lower loss",
+      );
+      $("verdict").classList.toggle("loss", !win);
+      put(
+        "reason",
+        m.name +
+          " underpredicts by " +
+          fmt(m.under) +
+          " units across all shortfalls and overpredicts by " +
+          fmt(m.over) +
+          " units across all excesses. The baseline totals are " +
+          fmt(b.under) +
+          " and " +
+          fmt(b.over) +
+          " units, respectively.",
+      );
+      let cut = (b.over - m.over) / (m.under - b.under);
+      put(
+        "break",
+        Number.isFinite(cut) && cut > 0
+          ? "Both forecasts have equal loss at a penalty of " + cut.toFixed(2) + "×."
+          : "These forecasts have no positive break-even penalty.",
+      );
+      put("n", fmt(a.length) + " product-weeks · " + fmt(total) + " units sold");
+      put(
+        "wins",
+        m.name +
+          " has lower absolute error in " +
+          m.weekly.filter((n, i) => n < b.weekly[i]).length +
+          " of 12 weeks. Dates mark the Monday of each week.",
+      );
+      plot(dates, b.weekly, m.weekly);
+      $("scores").innerHTML = scores
+        .map(
+          (s, j) =>
+            '<tr class="' +
+            (j === idx ? "active" : "") +
+            '"><td>' +
+            s.name +
+            "</td><td>" +
+            pct(s.wape) +
+            "</td><td>" +
+            s.mae.toFixed(2) +
+            "</td><td>" +
+            signed(s.bias) +
+            "</td><td>" +
+            fmt(s.under) +
+            "</td><td>" +
+            fmt(s.over) +
+            "</td><td>" +
+            fmt(s.loss) +
+            "</td></tr>",
+        )
+        .join("");
+    }
+    for (const id of ["sku", "model", "weight"]) $(id).addEventListener("input", update);
+    $("reset").onclick = () => {
+      $("model").value = "5";
+      $("sku").value = "all";
+      $("weight").value = "2";
+      update();
+    };
+    update();
+  </script>
+</html>
