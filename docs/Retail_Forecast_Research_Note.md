@@ -27,36 +27,59 @@ XGBoost had the lowest validation loss under the double penalty. The original ru
 
 ## 3    Why the ranking changes
 
-Separate the errors by direction before adding them up. Let *O* be the sum of units forecast above actual sales and *U* the sum below. If a unit of underforecasting carries a penalty of *r*, total loss is *O* + *rU*. At equal penalties, ranking by loss gives the same order as WAPE on the same sales.
+A forecast can miss in two ways, by being too high or too low. Under the double penalty, each unit too high costs 1 point and each unit too low costs 2.
 
-Compared with the four-week mean, Elastic Net removes 70,118 units of overforecasting but adds 47,200 units of underforecasting. Subtracting the mean’s loss from the model’s loss gives the following difference, in points.
+For example, suppose actual sales are 100 units. A forecast of 130 costs 30 points. A forecast of 70 costs 60 points, although both miss by 30 units.
 
-Δ*L*(*r*) = −70,117.54 + 47,200.45 × *r*
+Over the twelve test weeks, the two forecasts missed as follows.
 
-The forecasts break even at a penalty ratio of about 1.49. At a ratio of two, Elastic Net adds 24,283 points to the mean’s 357,163. The increase is 6.80%.
+| | Four-week mean | Elastic Net |
+| :--- | ---: | ---: |
+| Units too high | 100,007 | 29,889 |
+| Units too low | 128,578 | 175,778 |
+| Points if both count once | 228,585 | 205,668 |
+| Points if too low counts double | 357,163 | 381,446 |
 
-### Weekly loss differences
+Fewer points is better. Elastic Net has less error in total, but more of the kind that costs double.
 
-| Week beginning | Equal penalties, gap | Double penalty, gap |
-| :--- |  ---: | ---: |
+Compared with the mean, Elastic Net has 70,118 fewer units too high and 47,200 more units too low. If *r* is the cost of one unit too low, relative to one unit too high, then:
+
+**Elastic Net’s extra points = −70,118 + 47,200 × *r***
+
+- When *r* = 1, the result is −22,917, so Elastic Net is better.
+- When *r* is about 1.49, the two forecasts break even.
+- When *r* = 2, the result is +24,283, so the mean is better. Elastic Net’s loss is 6.80% higher.
+
+### Week by week
+
+Each figure below is Elastic Net’s points minus the mean’s points. A negative number favors Elastic Net, and a positive number favors the mean.
+
+| Week beginning | Equal penalties | Double penalty |
+| :--- | ---: | ---: |
 | 2011-09-12 | +1,053 | +5,349 |
-| 2011-09-19 | -486 | +2,806 |
-| 2011-09-26 | -2,678 | +130 |
-| 2011-10-03 | -2,134 | +1,432 |
-| 2011-10-10 | -3,641 | +415 |
-| 2011-10-17 | -6,733 | -4,200 |
-| 2011-10-24 | -4,841 | -1,837 |
-| 2011-10-31 | -4,726 | -1,627 |
-| 2011-11-07 | -74 | +3,657 |
+| 2011-09-19 | −486 | +2,806 |
+| 2011-09-26 | −2,678 | +130 |
+| 2011-10-03 | −2,134 | +1,432 |
+| 2011-10-10 | −3,641 | +415 |
+| 2011-10-17 | −6,733 | −4,200 |
+| 2011-10-24 | −4,841 | −1,837 |
+| 2011-10-31 | −4,726 | −1,627 |
+| 2011-11-07 | −74 | +3,657 |
 | 2011-11-14 | +1,904 | +7,478 |
-| 2011-11-21 | -1,093 | +3,997 |
+| 2011-11-21 | −1,093 | +3,997 |
 | 2011-11-28 | +531 | +6,683 |
 
-*Weekly loss differences.* Subtract the four-week mean’s loss from Elastic Net’s loss. Each week includes 300 products. Negative values favor Elastic Net. Values are rounded to whole points after summation.
+*Each week includes 300 products. Values are rounded to whole points after summation.*
 
-Elastic Net wins nine weeks under equal penalties. Only October 17, 24 and 31 remain wins under the double penalty. On November 7, a 74-point advantage turns into a 3,657-point disadvantage.
+Elastic Net wins nine weeks with equal penalties but only three with the double penalty: those beginning October 17, 24 and 31. In the week of November 7, a 74-point advantage becomes a 3,657-point disadvantage.
 
-Product 22197 accounts for 10,106 points, or 41.6% of the net increase. In the final week it sold 3,163 units. The mean predicted 2,708.5 and Elastic Net predicted 1,301.4. This single product contributed 2,814 points to that week’s gap. Excluding it from all twelve weeks still leaves Elastic Net 14,178 points behind.
+### One product with a large effect
+
+Product 22197 accounts for 10,106 of the 24,283 extra points, or 41.6%.
+
+In the final week it sold 3,163 units. The mean predicted 2,708.5 and Elastic Net predicted only 1,301.4. That difference added 2,814 points to the week’s gap.
+
+The product does not explain the whole result. Without it, Elastic Net is still 14,178 points behind over the twelve weeks.
 
 ## 4    Sensitivity to the twelve test weeks
 
